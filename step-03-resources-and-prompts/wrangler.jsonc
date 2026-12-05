@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-03",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-05",
+  "observability": { "enabled": true },
+  // Notes live in KV, never in the Worker's memory. No "id" yet: on the first
+  // deploy Wrangler creates the namespace and writes its id back here.
+  "kv_namespaces": [{ "binding": "NOTES" }]
+}
