@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-05",
+  "observability": { "enabled": true },
+  // Notes, per user: keys are org:<orgId>:user:<userId>:note:<noteId>.
+  // No "id" yet: the first deploy creates the namespace and writes its id here.
+  "kv_namespaces": [{ "binding": "NOTES" }],
+  // Better Auth's database: users, sessions, companies, members, OAuth clients.
+  "d1_databases": [
+    { "binding": "AUTH_DB", "database_name": "learn-mcp-step-04-auth", "migrations_dir": "migrations" }
+  ],
+  // Set BETTER_AUTH_URL to your deployed origin with no trailing slash, then
+  // set BETTER_AUTH_SECRET with: npx wrangler secret put BETTER_AUTH_SECRET
+  "vars": { "BETTER_AUTH_URL": "https://learn-mcp-step-04.<your-subdomain>.workers.dev" },
+  // Better Auth imports "zod/v4" and the MCP SDK imports "zod": point both at
+  // one copy, or the Worker can fail at startup with "ZodLazy is not a constructor".
+  "alias": { "zod/v4": "zod" }
+}
